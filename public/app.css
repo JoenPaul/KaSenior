@@ -203,7 +203,7 @@ body:has(.superadmin-shortcut) .main { padding-bottom: 92px; }
 .pin-pad .button { padding-inline: 4px; }
 
 .shell.developer-shell { grid-template-columns: minmax(0, 1fr); grid-template-rows: minmax(0, 1fr); }
-.admin-reset { width: 48px; min-height: 48px; padding: 0; }
+.admin-accounts .person > div { min-width: 0; overflow-wrap: anywhere; }
 .back-link { margin-bottom: 12px; }
 .template-card-grid { display: grid; gap: 16px; margin-block: 12px 24px; }
 .template-card { display: flex; flex-wrap: wrap; align-items: center; gap: 14px; padding: 20px; }

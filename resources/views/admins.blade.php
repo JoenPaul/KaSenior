@@ -14,38 +14,28 @@
     <p>Choose at least 12 characters. Share the default password with the admin privately.</p>
     <div class="actions"><button class="button">Create Admin</button></div>
 </form>
-<section class="panel table-panel">
-    <div class="table-scroll"><table>
-        <thead><tr><th>Admin</th><th>Created</th><th>Status</th><th>Actions</th></tr></thead>
-        <tbody>
-        @forelse($admins as $admin)
-            <tr>
-                <td><div class="person">
-                    <span class="avatar" aria-hidden="true">{{ mb_strtoupper(mb_substr($admin->username ?? $admin->name, 0, 2)) }}</span>
-                    <div><strong>{{ $admin->username ?? $admin->name }}</strong><small>{{ $admin->email }}</small></div>
-                </div></td>
-                <td>{{ $admin->created_at?->format('M j, Y, g:i:s A') ?? '—' }}</td>
-                <td><span class="badge Active">Active</span></td>
-                <td>
+<div class="event-grid admin-accounts">
+    @forelse($admins as $admin)
+        <article class="panel stack">
+            <header class="person">
+                <span class="avatar" aria-hidden="true">{{ mb_strtoupper(mb_substr($admin->username ?? $admin->name, 0, 2)) }}</span>
+                <div><h2>{{ $admin->username ?? $admin->name }}</h2><small>{{ $admin->email }}</small></div>
+            </header>
+            <div><span class="badge Active">Active</span></div>
+            <p>Created {{ $admin->created_at?->format('M j, Y, g:i:s A') ?? '—' }}</p>
             @if($admin->default_password_hash)
                 <form method="post" action="{{ route('admins.reset', $admin) }}" data-confirm="Reset the password for {{ $admin->username ?? $admin->name }} to its default?">
                     @csrf
                     @method('PUT')
-                    <button class="button small outline admin-reset" type="submit" aria-label="Reset password to default" title="Reset password to default">
-                        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                            <circle cx="8" cy="8" r="4"/><path d="m11 11 9 9m-5-5 2-2m0 4 2-2"/>
-                        </svg>
-                    </button>
+                    <button class="button small outline" type="submit">Reset password to default</button>
                 </form>
             @else
-                No default password
+                <p>No default password</p>
             @endif
-            </td></tr>
-        @empty
-            <tr><td colspan="4" class="empty">No admin accounts yet.</td></tr>
-        @endforelse
-        </tbody>
-    </table></div>
-    @include('components.pagination', ['rows' => $admins])
-</section>
+        </article>
+    @empty
+        <p class="panel">No admin accounts yet.</p>
+    @endforelse
+</div>
+@include('components.pagination', ['rows' => $admins])
 @endsection
