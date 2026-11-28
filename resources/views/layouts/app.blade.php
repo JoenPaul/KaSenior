@@ -13,7 +13,14 @@
 @php($superadmin = request()->routeIs('admins.index', 'admins.settings'))
 <div @class(['shell', 'developer-shell' => auth()->guest() && ! $superadmin])>
     @if(auth()->check() || $superadmin)
-    <aside @class(['sidebar', 'superadmin-sidebar' => $superadmin])>
+    <div class="mobile-menu-bar no-print">
+        <strong>KaSenior</strong>
+        <button type="button" class="button small outline" aria-haspopup="dialog" aria-controls="mobile-menu">Menu</button>
+    </div>
+    <dialog id="mobile-menu" class="mobile-drawer no-print" aria-label="Navigation menu">
+        <form method="dialog"><button class="button small outline">Close menu</button></form>
+    </dialog>
+    <aside class="sidebar">
         <a class="brand" href="{{ route($superadmin ? 'admins.index' : 'dashboard') }}">
             <span class="logo"><x-icon name="Heart" /></span>
             <span><strong>KaSenior</strong><small>{{ $superadmin ? 'Superadmin' : 'Census & Contributions' }}</small></span>

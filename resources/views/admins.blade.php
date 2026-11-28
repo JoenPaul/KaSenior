@@ -12,7 +12,7 @@
         <label>Default Password<input type="password" name="password" autocomplete="new-password" minlength="12" required></label>
     </div>
     <p>Choose at least 12 characters. Share the default password with the admin privately.</p>
-    <div class="actions"><button class="button">Create Admin</button></div>
+    <div class="actions"><button class="button create-admin-button">Create Admin</button></div>
 </form>
 <div class="event-grid admin-accounts">
     @forelse($admins as $admin)

@@ -1,3 +1,21 @@
+const mobileMenu = document.getElementById('mobile-menu');
+if (mobileMenu) {
+    const sidebar = mobileMenu.nextElementSibling;
+    const menuButton = document.querySelector('[aria-controls="mobile-menu"]');
+    const mobileWidth = window.matchMedia('(max-width: 760px)');
+    const updateSidebar = () => {
+        if (mobileWidth.matches) {
+            mobileMenu.append(sidebar);
+        } else {
+            mobileMenu.close();
+            mobileMenu.after(sidebar);
+        }
+    };
+    menuButton.addEventListener('click', () => mobileMenu.showModal());
+    mobileWidth.addEventListener('change', updateSidebar);
+    updateSidebar();
+}
+
 document.querySelectorAll('[data-default-value]').forEach(input => {
     const restoreDefault = () => {
         if (!input.value.trim()) {
